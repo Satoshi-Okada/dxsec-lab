@@ -22,6 +22,10 @@ async function loadRecords(currentUser) {
     const a = document.createElement("a");
     a.href = "/records/" + r.id;
     a.textContent = "詳細";
+    if (r.result === "異常") {
+      tr.classList.add("err");
+      a.classList.add("err");
+    }
     link.appendChild(a);
     tr.appendChild(link);
     tbody.appendChild(tr);
