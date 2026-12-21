@@ -1,8 +1,16 @@
 # 設備点検台帳
 
-app ディレクトリで実行します。初回は python3 -m pip install -r requirements.txt で依存部品を導入します。
+app ディレクトリで実行します。初回は Python 3.11 で専用の仮想環境を作ります。CI では Python 3.12 を使用します。
 
 ```bash
+python3.11 -m venv "$HOME/.venvs/dxsec-lab"
+```
+
+起動時は仮想環境を有効にし、指定の版をインストールします。
+
+```bash
+source "$HOME/.venvs/dxsec-lab/bin/activate"
+python3 -m pip install -r requirements.txt
 export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 python3 app.py
 ```
